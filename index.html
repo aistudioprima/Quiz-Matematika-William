@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Matematika Pak William – Bikin Anak Suka Matematika</title>
+<meta name="description" content="Game edukasi matematika bersama Pak William si Guru Kucing Oyen: mode kertas bergaris, 5 dimensi dengan 100 level, Coin dan EXP. Bantu anak Anda percaya diri berhitung.">
+<meta name="theme-color" content="#f97316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ed;--card:#fff;--ink:#2b2118;--muted:#6b5a4b;--accent:#f97316;--deep:#c2410c;--soft:#ffedd5;--line:#bcd7f2;--margin:#f2a0a0;--shadow:0 6px 20px rgba(154,52,18,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c130d;--card:#2a1d14;--ink:#fdf0e3;--muted:#cdb9a6;--accent:#fb8a3c;--deep:#ffb27a;--soft:#3a2415;--line:#3d5873;--margin:#a85a5a;--shadow:0 6px 20px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#1c130d;--card:#2a1d14;--ink:#fdf0e3;--muted:#cdb9a6;--accent:#fb8a3c;--deep:#ffb27a;--soft:#3a2415;--line:#3d5873;--margin:#a85a5a;--shadow:0 6px 20px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--accent);color:#2b1200;font:800 19px "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 6px 0 var(--deep);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--deep)}
+.hero{text-align:center;padding-top:36px}
+.badge{display:inline-block;background:var(--soft);color:var(--deep);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(32px,7.5vw,56px);font-weight:800;margin:18px 0 14px}
+.hero h1 span{color:var(--deep)}
+.lead{max-width:600px;margin:0 auto 26px;color:var(--muted);font-size:19px}
+.cat{font-size:80px;line-height:1}
+.note{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+h2{font-size:clamp(27px,6vw,40px);font-weight:800;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card .ic{font-size:32px}
+.card h3{font-size:21px;margin:8px 0 6px}
+.card p{margin:0;color:var(--muted)}
+.quote{font:800 22px/1.25 "Baloo 2",sans-serif;color:var(--deep);margin-bottom:8px}
+.band{background:var(--soft);border-radius:28px;padding:40px 22px}
+.split{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.split p{color:var(--muted)}
+.split h2{text-align:left}
+.paper{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 20px 54px;position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 12px;max-width:400px;width:100%;margin:0 auto}
+.paper::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:var(--margin)}
+.paper div{line-height:32px;font-weight:700;color:var(--muted)}
+.paper .q{font:800 28px/32px "Baloo 2",sans-serif;color:var(--ink)}
+.steps{display:grid;gap:14px;max-width:620px;margin:0 auto;counter-reset:s}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#2b1200;font:800 20px/38px "Baloo 2",sans-serif;text-align:center}
+.step b{display:block;font:800 19px "Baloo 2",sans-serif}
+.step span{color:var(--muted)}
+.list{max-width:620px;margin:0 auto;padding:0;list-style:none;display:grid;gap:10px}
+.list li{background:var(--card);border-radius:14px;padding:12px 16px 12px 46px;position:relative;box-shadow:var(--shadow)}
+.list li::before{content:"✓";position:absolute;left:16px;top:12px;color:var(--deep);font-weight:800}
+details{background:var(--card);border-radius:14px;padding:4px 18px;margin:0 auto 12px;max-width:700px;box-shadow:var(--shadow)}
+summary{min-height:48px;display:flex;align-items:center;font:800 19px "Baloo 2",sans-serif;cursor:pointer}
+details p{margin:0 0 14px;color:var(--muted)}
+.cta{text-align:center;background:var(--accent);color:#2b1200;border-radius:28px;padding:44px 22px}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:520px;margin:0 auto 24px;font-weight:600}
+.cta .btn{background:#2b1200;color:#fff7ed;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 20px 40px}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="cat" aria-hidden="true">🐱</div>
+  <span class="badge">Untuk orang tua yang ingin anaknya suka matematika</span>
+  <h1>Anak Anda bukan “tidak bisa” matematika. Ia hanya belum bertemu <span>guru yang seru.</span></h1>
+  <p class="lead">Kenalkan Pak William, Guru Kucing Oyen yang mengubah latihan berhitung menjadi petualangan 100 level. Anak belajar dengan senang, Anda tenang karena waktu layarnya benar-benar bermanfaat.</p>
+  <a class="btn" href="https://lynk.id/aistudioprima/wlx67jjxe46l" target="_blank" rel="noopener">Dapatkan Aplikasinya ▶</a>
+  <small class="note">Dibuka langsung lewat browser di HP, tablet, atau komputer</small>
+  <small class="note">Karya siswa SDIT Al Bayan BTP Makassar, dibuat dengan bantuan AI</small>
+</header>
+
+<section class="wrap">
+  <h2>Terdengar familiar?</h2>
+  <p class="sub">Banyak orang tua mengalaminya. Kabar baiknya, semua ini bisa berubah.</p>
+  <div class="grid">
+    <div class="card"><div class="quote">“Aku nggak bisa, Ma.”</div><p>Satu soal sulit bisa menghapus kepercayaan diri anak. Lama-lama ia menganggap matematika bukan untuknya.</p></div>
+    <div class="card"><div class="quote">PR jadi drama</div><p>Waktu belajar berubah menjadi tarik urat. Anda lelah, anak makin enggan.</p></div>
+    <div class="card"><div class="quote">Layar HP, tanpa hasil</div><p>Anak betah berjam-jam di depan layar, tapi tidak ada yang ia pelajari darinya.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band">
+    <h2>Belajar yang terasa seperti bermain</h2>
+    <p class="sub">Pak William mengajak anak naik level, mengumpulkan Coin dan EXP, lalu menjelajahi lima dimensi. Rasa ingin tahunya yang bekerja, bukan paksaan Anda.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🌌</div><h3>5 dimensi, 100 level</h3><p>Tantangan naik bertahap, jadi anak selalu punya “satu level lagi” untuk dikejar.</p></div>
+      <div class="card"><div class="ic">🪙</div><h3>Coin &amp; EXP</h3><p>Setiap jawaban benar terasa seperti kemenangan kecil. Semangat belajarnya tumbuh dari rasa berhasil.</p></div>
+      <div class="card"><div class="ic">🌏</div><h3>Multi-bahasa</h3><p>Anak bisa memilih bahasa yang paling nyaman supaya soal mudah dipahami.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Seperti punya guru pribadi di genggaman anak</h2>
+  <p class="sub">Anak merasa memiliki, jadi ia mau kembali belajar tanpa disuruh.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🐱</div><h3>Pilih guru kucing favorit</h3><p>Anak memilih karakter guru kucing yang ia sukai dan boleh menggantinya kapan saja.</p></div>
+    <div class="card"><div class="ic">🎨</div><h3>Latar sesuai selera</h3><p>Suasana belajar bisa diganti-ganti, supaya selalu terasa segar dan personal.</p></div>
+    <div class="card"><div class="ic">✨</div><h3>Animasi yang menarik</h3><p>Elemen beranimasi yang bisa diganti-ganti membuat mata anak betah, belajar pun tidak membosankan.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Chat ala WhatsApp</h3><p>Anak bisa bertanya apa saja soal matematika, dan guru kucing menjawab sesuai pertanyaannya. Tampilan yang akrab membuat anak berani bertanya.</p></div>
+    <div class="card"><div class="ic">📲</div><h3>Status tantangan dari guru kucing</h3><p>Guru kucing memasang status berisi tantangan yang menguji pemahaman matematika. Seru, dan bikin anak penasaran mengeceknya.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split">
+    <div class="paper" aria-hidden="true">
+      <div class="q">12 + 15 = ?</div>
+      <div>12 + 10 = 22</div>
+      <div>22 + 5 = 27</div>
+    </div>
+    <div>
+      <h2>Mode kertas bergaris: anak belajar caranya, bukan sekadar jawabannya</h2>
+      <p>Anak menghitung langkah demi langkah di atas kertas bergaris, seperti di buku tulis sungguhan. Kebiasaan berpikir runtut inilah yang membuat ia tidak menebak-nebak, dan lebih siap menghadapi soal di sekolah.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Mudah diterapkan di rumah</h2>
+  <p class="sub">Tidak perlu jadi guru matematika. Cukup temani. Berikut saran sederhananya.</p>
+  <div class="steps">
+    <div class="step"><div><b>Sisihkan 10–15 menit sehari</b><span>Sedikit tapi rutin lebih efektif daripada sekali lama lalu lelah.</span></div></div>
+    <div class="step"><div><b>Duduk bersebelahan di awal</b><span>Biarkan anak menunjukkan caranya menghitung di kertas bergaris. Anda cukup bertanya, “Kamu hitung bagaimana?”</span></div></div>
+    <div class="step"><div><b>Rayakan Coin dan EXP-nya</b><span>Pujilah usahanya, bukan hanya hasilnya. Inilah yang menumbuhkan rasa percaya diri.</span></div></div>
+    <div class="step"><div><b>Naik level sedikit demi sedikit</b><span>Biarkan anak memimpin. Anak yang merasa mampu akan terus mau mencoba.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Yang Anda dapatkan</h2>
+  <p class="sub">Satu aplikasi, banyak alasan untuk tenang.</p>
+  <ul class="list">
+    <li>Guru yang sabar dan ramah, tersedia kapan pun anak siap belajar</li>
+    <li>Latihan bertahap dari level pertama sampai level 100</li>
+    <li>Cara berpikir langkah demi langkah lewat mode kertas bergaris</li>
+    <li>Waktu layar yang diisi kegiatan belajar, bukan hiburan kosong</li>
+    <li>Pilihan bahasa agar anak nyaman dan paham</li>
+    <li>Guru kucing, latar, dan animasi yang bisa dipilih sesuai selera anak</li>
+    <li>Ruang chat untuk bertanya dan status tantangan untuk menguji pemahaman</li>
+  </ul>
+</section>
+
+<section class="wrap" id="harga">
+  <div class="band" style="text-align:center">
+    <h2>Investasi kecil untuk rasa percaya diri anak</h2>
+    <p class="sub">Satu aplikasi lengkap dengan harga yang ramah untuk orang tua.</p>
+    <div class="card" style="max-width:420px;margin:0 auto">
+      <div style="color:var(--muted);font-weight:700">Harga aplikasi</div>
+      <div style="font:800 56px/1.1 'Baloo 2',sans-serif;color:var(--deep);margin:6px 0 14px">Rp25.000</div>
+      <p style="margin:0 0 18px">100 level di 5 dimensi, guru kucing, latar, dan animasi pilihan anak, chat ala WhatsApp, serta status tantangan.</p>
+      <a class="btn" href="https://lynk.id/aistudioprima/wlx67jjxe46l" target="_blank" rel="noopener">Beli Sekarang ▶</a>
+    </div>
+    <h3 style="margin:34px 0 14px;font-size:24px">Cara membelinya</h3>
+    <div class="steps" style="text-align:left">
+      <div class="step"><div><b>Klik tombol Beli Sekarang</b><span>Anda akan diarahkan ke halaman pembayaran di Lynk.</span></div></div>
+      <div class="step"><div><b>Selesaikan pembayaran Rp25.000</b><span>Pilih metode pembayaran yang tersedia di halaman tersebut.</span></div></div>
+      <div class="step"><div><b>Dapatkan aplikasinya</b><span>Ikuti petunjuk setelah pembayaran, lalu ajak anak mulai bermain bersama Pak William.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Pertanyaan orang tua</h2>
+  <p class="sub">&nbsp;</p>
+  <details><summary>Apakah ini menggantikan guru atau les?</summary><p>Tidak. Aplikasi ini melengkapi belajar di sekolah dengan latihan yang menyenangkan, supaya anak lebih siap dan lebih percaya diri.</p></details>
+  <details><summary>Berapa lama anak sebaiknya bermain sehari?</summary><p>Kami menyarankan 10–15 menit sehari secara rutin, dengan Anda mendampingi di awal. Sesuaikan dengan kebutuhan keluarga Anda.</p></details>
+  <details><summary>Apakah chat dengan guru kucing seperti WhatsApp?</summary><p>Tampilannya dibuat akrab seperti WhatsApp. Anak mengobrol dengan guru kucing, yang menjawab sesuai pertanyaan matematikanya.</p></details>
+  <details><summary>Bagaimana cara membayarnya?</summary><p>Tekan tombol Beli Sekarang, lalu selesaikan pembayaran di halaman Lynk yang terbuka. Metode pembayaran yang tersedia ditampilkan di sana.</p></details>
+  <details><summary>Perlu memasang aplikasi dulu?</summary><p>Aplikasi dibuka lewat browser, jadi bisa langsung dicoba di HP, tablet, atau komputer.</p></details>
+  <details><summary>Bagaimana kalau anak cepat bosan?</summary><p>Sistem level, Coin, dan EXP dirancang agar selalu ada tujuan berikutnya. Mengajak anak memilih target level mingguan bisa membantu menjaga semangat.</p></details>
+</section>
+
+<section class="wrap">
+  <div class="band">
+    <h2>Dibuat oleh anak-anak, untuk anak-anak</h2>
+    <p class="sub" style="margin-bottom:0">Aplikasi ini dikembangkan oleh siswa SDIT Al Bayan BTP Makassar dengan bantuan AI. Mereka tahu persis apa yang seru bagi anak seusianya, dan itu terasa di setiap fiturnya.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <h2>Mulai hari ini, beri anak Anda alasan untuk menyukai matematika</h2>
+    <p>Satu langkah kecil dari Anda hari ini bisa jadi awal rasa percaya dirinya bertahun-tahun ke depan.</p>
+    <a class="btn" href="https://lynk.id/aistudioprima/wlx67jjxe46l" target="_blank" rel="noopener">Dapatkan Aplikasinya ▶</a>
+  </div>
+</section>
+
+<footer>© Quiz Matematika Pak William · Karya siswa SDIT Al Bayan BTP Makassar</footer>
+</body>
+</html>
